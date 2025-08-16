@@ -1,0 +1,127 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <video autoplay muted loop playsinline id="bgvideo">
+    <source src="bgvideo.mp4" type="video/mp4">
+  </video>
+
+  <div class="container">
+    <div class="musicplayer" id="musicCard">
+      <div class="card-front">
+        <nav>
+          <div class="circle">
+            <i onclick="flipCard()" class="fa-solid fa-angle-left"></i>
+          </div>
+          <div class="circle">
+            <i class="fa-solid fa-bars"></i>
+          </div>
+        </nav>
+
+        <img src="468-thumbnail.jpeg" class="songimg" />
+        <h1>O Re Piya</h1>
+        <p>Afusic Ft. Rahat Fateh Ali Khan</p>
+
+        <audio id="song">
+          <source src="song/O re piya.mp3" type="audio/mpeg" />
+        </audio>
+        <input type="range" value="0" id="progress" />
+
+        <div class="controls">
+          <div><i class="fa-solid fa-backward"></i></div>
+          <div onclick="playPause()">
+            <i id="b" class="fa-solid fa-play"></i>
+          </div>
+          <div><i class="fa-solid fa-forward"></i></div>
+        </div>
+      </div>
+
+      <div class="card-back">
+        <div class="circleback">
+          <i onclick="flipCard()" class="fa-solid fa-angle-right"></i>
+        </div>
+        <h2>Lyrics</h2>
+        <p>o re piya haaye, o re piya
+          o re piya haaye, o re piya
+          o re piya haaye, o re piya
+          udne laga kyun, man baawla re
+          aaya kahaan se, ye hosla re
+          o re piya, o re piya haaye
+
+          taanaabaana taanaabaana bunti hawaa
+          haaye bunti hawaa
+          boonde bhi to aaye nahi, baaz yaha haaye
+          sagish mein shaamil, saara jahaan hai
+          har zarrein zarrein ki, ye iltiza hai
+          o re piya, o re piya haaye
+          o re piya haaye, o re piya
+
+          nazrein bole, duniya tole
+          dil ki zaban haaye, dil ki zubaan
+          ishq maange, ishq chaahe koi toofaan haaye
+          chalna aahiste, ishq naya hai
+          pehla yeh vaada, humne kiya hai
+          o re piya haaye, o re piya haaye, o re piya
+          piyaaaaa ye piyaaaaa
+
+          nange pairo pe angaaro
+          chalti rahi haaye chalti rahi
+          lagta hai ki gairo me mai palti rahi haaye
+          le chal waha jo mulk tera hai
+          jaahil zamana, dushman mera hai haaye
+          o re piya haaye, o re piya haaye
+          o re piya haaye, o re piya haaye
+          o re piya, o re piya, o re piya</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let progress = document.getElementById("progress");
+    let song = document.getElementById("song");
+    let ctrl = document.getElementById("b");
+
+    song.onloadedmetadata = function () {
+      progress.max = song.duration;
+      progress.value = song.currentTime;
+    };
+
+    setInterval(() => {
+      progress.value = song.currentTime;
+    }, 500);
+
+    function playPause() {
+      if (ctrl.classList.contains("fa-pause")) {
+        song.pause();
+        ctrl.classList.remove("fa-pause");
+        ctrl.classList.add("fa-play");
+      } else {
+        song.play();
+        ctrl.classList.remove("fa-play", "fa-square", "fa-stop");
+        ctrl.classList.add("fa-pause");
+      }
+    }
+
+    progress.onchange = function () {
+      song.currentTime = progress.value;
+      if (song.paused) {
+        song.play();
+        ctrl.classList.remove("fa-play", "fa-square", "fa-stop");
+        ctrl.classList.add("fa-pause");
+      }
+    };
+
+    function flipCard() {
+      document.getElementById("musicCard").classList.toggle("flip");
+    }
+  </script>
+</body>
+
+</html>
